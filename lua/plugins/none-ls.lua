@@ -43,6 +43,9 @@ return {
 				}),
 				null_ls.builtins.diagnostics.mypy.with({
 					command = mypy_cmd,
+					runtime_condition = function(params)
+						return vim.uv.fs_stat(params.bufname) ~= nil
+					end,
 					cwd = function()
 						return vim.fn.getcwd()
 					end,
